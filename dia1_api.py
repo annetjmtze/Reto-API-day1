@@ -1,10 +1,15 @@
 import requests
 
 def obtener_posts_usuario_3():
-    url = "https://jsonplaceholder.typicode.com/posts"
+    # API endpoint
+    url = "https://jsonplaceholder.typicode.com/posts" 
+    # Parámetros para filtrar por userId=3 en el lado del servidor
+    params = {"userId": 3}      
     
     try:
         response = requests.get(url)
+        # Pasamos los parámetros a la petición GET
+        response = requests.get(url, params=params)
         
         # OBSERVACIÓN 2: Imprimir el status code antes del try/except o dentro para debugear
         print(f"Status Code de la petición: {response.status_code}")
@@ -14,9 +19,9 @@ def obtener_posts_usuario_3():
         posts = response.json()
         print("\n--- Posts del usuario con ID 3 ---")
         for post in posts:
-            if post["userId"] == 3:
-                print(f"Título: {post['title']}")
-                print("-" * 20)
+            # Ya no es necesario filtrar aquí, la API ya nos dio solo los posts correctos
+            print(f"Título: {post['title']}")
+            print("-" * 20)
                 
     except requests.exceptions.HTTPError as err:
         print(f"Error de HTTP: {err}")
